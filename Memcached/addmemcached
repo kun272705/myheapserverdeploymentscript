@@ -4,3 +4,7 @@ set -euo pipefail
 
 dnf install memcached
 
+systemctl enable memcached
+
+systemctl start memcached
+
