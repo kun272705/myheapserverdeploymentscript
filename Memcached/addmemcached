@@ -8,5 +8,5 @@ systemctl enable memcached
 
 systemctl start memcached
 
-firewall-cmd --add-service=memcache
+firewall-cmd --add-port=11211/tcp
 
