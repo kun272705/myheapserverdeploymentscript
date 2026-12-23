@@ -8,3 +8,5 @@ systemctl enable memcached
 
 systemctl start memcached
 
+firewall-cmd --add-service=memcache
+
