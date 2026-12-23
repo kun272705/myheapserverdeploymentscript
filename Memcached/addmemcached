@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-dnf install memcached
+dnf install -y memcached
 
 systemctl start memcached
 
