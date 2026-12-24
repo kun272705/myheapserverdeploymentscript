@@ -8,3 +8,5 @@ systemctl start memcached
 
 systemctl enable memcached
 
+systemctl status memcached
+
