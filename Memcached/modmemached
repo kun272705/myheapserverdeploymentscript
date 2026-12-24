@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-cp /etc/sysconfig/memcached /etc/sysconfig/memcached.default
+cp /etc/sysconfig/memcached /etc/sysconfig/memcached.backup.$(date +'%Y%m%d%H%M%S')
 
 sed -i -e 's/OPTIONS="-l 127.0.0.1,::1"/OPTIONS="-l 0.0.0.0,::"/' /etc/sysconfig/memcached
 
