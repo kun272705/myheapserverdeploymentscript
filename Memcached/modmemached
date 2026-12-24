@@ -2,7 +2,11 @@
 
 set -euo pipefail
 
-sed -i 's/OPTIONS="-l 127.0.0.1,::1"/OPTIONS="-l 0.0.0.0,::"/' /etc/sysconfig/memcached
+cp /etc/sysconfig/memcached /etc/sysconfig/memcached.default
+
+sed -i -e 's/OPTIONS="-l 127.0.0.1,::1"/OPTIONS="-l 0.0.0.0,::"/' /etc/sysconfig/memcached
+
+cat /etc/sysconfig/memcached
 
 systemctl restart memcached
 
