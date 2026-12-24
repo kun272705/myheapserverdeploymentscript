@@ -12,3 +12,18 @@ systemctl restart redis
 
 systemctl status redis
 
+username=redis
+password=
+
+if [[ -z $password ]]; then
+
+	printf "password empty\n"
+
+	exit 1
+
+fi
+
+redis-cli <<-EOF
+	acl setuser ${username} on >${password} sanitize-payload ~* &* +@all
+EOF
+
