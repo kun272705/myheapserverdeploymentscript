@@ -4,9 +4,7 @@ set -euo pipefail
 
 tag=$(date +%Y%m%d%H%M%S)
 
-cp /etc/sysconfig/memcached "/etc/sysconfig/memcached.backup.${tag}"
-
-sed -i -e 's/OPTIONS="-l 127.0.0.1,::1"/OPTIONS="-l 0.0.0.0,::"/' /etc/sysconfig/memcached
+sed -i ".backup.${tag}" -e 's/OPTIONS="-l 127.0.0.1,::1"/OPTIONS="-l 0.0.0.0,::"/' /etc/sysconfig/memcached
 
 diff "/etc/sysconfig/memcached.backup.${tag}" /etc/sysconfig/memcached
 
