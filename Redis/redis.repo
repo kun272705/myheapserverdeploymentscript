@@ -1,0 +1,6 @@
+[Redis]
+name=Redis
+baseurl=https://packages.redis.io/rpm/rockylinux$releasever
+gpgcheck=1
+enabled=1
+gpgkey=https://packages.redis.io/keys/rpm

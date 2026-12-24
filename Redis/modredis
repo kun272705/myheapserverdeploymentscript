@@ -1,0 +1,14 @@
+#!/bin/bash
+
+set -euo pipefail
+
+tag=$(date +%Y%m%d%H%M%S)
+
+sed -i".old.${tag}" -e "s/^bind 127.0.0.1 -::1/bind 0.0.0.0/" /etc/redis/redis.conf
+
+diff "/etc/redis/redis.conf.old.${tag}" /etc/redis/redis.conf || true
+
+systemctl restart redis
+
+systemctl status redis
+
