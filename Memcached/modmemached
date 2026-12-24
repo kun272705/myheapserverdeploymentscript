@@ -10,3 +10,5 @@ cat /etc/sysconfig/memcached
 
 systemctl restart memcached
 
+systemctl status memcached
+
